@@ -1,13 +1,14 @@
-/* ClaimEase design system tokens (from Figma page 02) */
+/* App aliases → design tokens. Every value comes from public/tokens.css, which is generated
+   from the Figma variables (tokens/build.mjs). Change a variable in Figma → re-export → the app updates. */
 :root{
-  --navy:#0B1B2B; --navy-800:#132A40; --teal:#0E7C66; --teal-800:#0A5C4C; --mint:#7EF0C4; --teal-50:#E8FAF3;
-  --canvas:#F4F6FA; --surface:#FFFFFF; --subtle:#EEF2F7; --border:#E2E8F0; --border-strong:#CBD5E1;
-  --text:#0B1B2B; --text-2:#64748B; --text-3:#94A3B8;
-  --crit:#C8323A; --crit-bg:#FFF1F1; --warn:#9A4D00; --warn-bg:#FFF6E5; --info:#1D4ED8; --info-bg:#EEF4FF;
-  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px;
-  --r-sm:8px; --r-md:12px; --r-lg:16px; --r-xl:24px;
-  --e1:0 1px 3px rgba(11,27,43,.08); --e2:0 4px 12px rgba(11,27,43,.10); --e3:0 12px 32px rgba(11,27,43,.16);
-  --head:'Plus Jakarta Sans',Inter,system-ui,sans-serif; --body:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --navy:var(--brand-strong); --navy-800:var(--color-navy-800); --teal:var(--brand-primary); --teal-800:var(--brand-primary-pressed); --mint:var(--brand-accent); --teal-50:var(--brand-subtle);
+  --canvas:var(--bg-canvas); --surface:var(--bg-surface); --subtle:var(--bg-subtle); --border:var(--border-default);
+  --text:var(--text-primary); --text-2:var(--text-secondary); --text-3:var(--text-tertiary);
+  --crit:var(--status-critical-fg); --crit-bg:var(--status-critical-bg); --warn:var(--status-warning-fg); --warn-bg:var(--status-warning-bg); --info:var(--status-info-fg); --info-bg:var(--status-info-bg);
+  --s1:var(--space-1); --s2:var(--space-2); --s3:var(--space-3); --s4:var(--space-4); --s5:var(--space-5); --s6:var(--space-6); --s8:var(--space-8);
+  --r-sm:var(--radius-sm); --r-md:var(--radius-md); --r-lg:var(--radius-lg); --r-xl:var(--radius-xl);
+  --e1:var(--shadow-1); --e2:var(--shadow-2); --e3:var(--shadow-3);
+  --head:var(--font-family-heading),Inter,system-ui,sans-serif; --body:var(--font-family-body),system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
   --safe-b:env(safe-area-inset-bottom,0px); --safe-t:env(safe-area-inset-top,0px);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
