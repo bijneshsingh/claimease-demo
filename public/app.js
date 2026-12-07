@@ -190,7 +190,7 @@ screens.home = () => {
 ${has ? `<div class="stack"><h3>Your claims</h3>${claimCard}<button class="btn secondary md" onclick="startClaim()">${ic('plus', 20)}Start another claim</button></div>` :
       `<div class="hero">${ART}<span class="pill">Reimbursement claim</span><h2>File a new claim</h2><p>Paid the hospital yourself? Scan the bills. AI checks them before you submit.</p><button class="btn mint" style="margin-top:16px" onclick="startClaim()">Start a claim</button></div>`}
 ${policyCard(S.stage === 'approved' || S.stage === 'credited' ? '₹62,600 used this year' : has ? '₹68,000 claim in review' : 'Nothing used yet', S.stage === 'approved' || S.stage === 'credited' ? 87 : 100)}
-${has ? '' : `<div class="stack"><h3>Your claims</h3><div class="empty">${ic('claims', 28, '#94A3B8')}<p style="margin-top:8px">No claims yet. When you file one, you'll see its status here.</p></div></div>`}</div>${tabs('home')}`;
+${has ? '' : `<div class="stack"><h3>Your claims</h3><div class="empty">${ic('claims', 28, '#94A3B8')}<p style="margin-top:8px">No claims in progress. When you file one, you'll see its status here.</p></div></div>`}</div>${tabs('home')}`;
 };
 window.startClaim = () => { if (S.stage !== 'none') { toast('Demo: one claim at a time. Reset the demo in Help to file again.'); return; } go('newClaim'); };
 
@@ -327,7 +327,6 @@ screens.claimsList = () => {
   const si = stageInfo(); const items = [];
   if (S.stage !== 'none') items.push(['CE-20481 · Father', 'Sunrise Hospital · ₹68,000', chip(si[0], si[1], si[2]), "go('tracker')", 'open']);
   items.push(['CE-21107 · Father', 'Lakeview Clinic · ₹24,500', chip('critical', 'Not approved', 'close'), "go('notApproved')", 'closed']);
-  items.push(['CE-19870 · Alex', 'City Eye Clinic · ₹12,400', chip('success', 'Paid ₹12,400', 'bank'), "toast('Sample closed claim')", 'closed']);
   const f = cur().params.f || 'all';
   return `${rootbar()}<div class="content stack-lg"><div><h1>Claims</h1><p class="muted">All your claims and their status.</p></div><div class="row" style="gap:8px">${[['all', 'All'], ['open', 'In progress'], ['closed', 'Closed']].map(([k, l]) => `<button class="fchip ${f === k ? 'on' : ''}" onclick="go('claimsList',{f:'${k}'},{replace:true})">${l}</button>`).join('')}</div>
 <div class="stack">${items.filter(i => f === 'all' || i[4] === f).map(([a, b, c, on]) => `<div class="card tap row" onclick="${on}"><span class="hosp">${ic('hospital', 24, '#0E7C66')}</span><div class="grow"><div class="strong" style="font-size:15px">#${a}</div><div class="small muted" style="margin:2px 0 6px">${b}</div>${c}</div>${ic('chev', 20, '#64748B')}</div>`).join('') || '<div class="empty">No claims here.</div>'}</div>
