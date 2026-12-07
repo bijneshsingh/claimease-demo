@@ -337,3 +337,6 @@ table.pay tr.total td{font-weight:700;border-top:2px solid var(--border-strong)}
 .footer.duo .btn+.btn{margin-top:0}
 .claimhead .between{flex-wrap:wrap;row-gap:8px}
 .claimhead .idpill,.claimhead .id{white-space:nowrap}
+.optrow.rec{border:1.5px solid var(--teal);box-shadow:0 0 0 3px rgba(14,124,102,.08)}
+.ordiv{display:flex;align-items:center;gap:12px;color:#94A3B8;font-size:12px;line-height:16px;margin:0}
+.ordiv:before,.ordiv:after{content:"";flex:1;height:1px;background:var(--border)}

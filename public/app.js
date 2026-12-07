@@ -18,7 +18,7 @@ const P = {
   bank:'<path d="M3 9l9-5 9 5M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>', download:'<path d="M12 4v12M7 11l5 5 5-5M4 20h16"/>',
   wifioff:'<path d="M3 3l18 18M8.5 16.5a5 5 0 0 1 7 0M5 12.5a10 10 0 0 1 5-2.6M19 12.5a10 10 0 0 0-2.4-1.7M2 8.8a15 15 0 0 1 4.3-2.6M22 8.8A15 15 0 0 0 11 5M12 20h.01"/>',
   plus:'<path d="M12 5v14M5 12h14"/>', phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/>',
-  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>', clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>', lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   share:'<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/>',
   image:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5-9 9"/>',
   copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',
@@ -172,8 +172,11 @@ after.otp = el => {
 };
 
 screens.linkPolicy = () => `${bar('Link your policy')}<div class="content stack-lg"><div><h1>Link your health policy</h1><p class="muted">We use it to know your cover, your family members and the documents each claim needs.</p></div>
-<button class="optrow" onclick="scanCard()"><span class="optic" style="background:#E8FAF3">${ic('camera', 20, '#0E7C66')}</span><span class="grow"><span class="opt-t">Scan your e-card</span><span class="opt-d">Fastest. Takes a few seconds.</span></span>${ic('chev', 18, '#64748B')}</button>
-<button class="optrow" onclick="enterPolicy()"><span class="optic" style="background:#EFF4FF">${ic('claims', 20, '#0B1B2B')}</span><span class="grow"><span class="opt-t">Enter policy number</span><span class="opt-d">It's on your e-card or policy email.</span></span>${ic('chev', 18, '#64748B')}</button></div>`;
+<button class="optrow rec" onclick="scanCard()"><span class="optic" style="background:#E8FAF3">${ic('camera', 20, '#0E7C66')}</span><span class="grow"><span class="opt-t">Scan your e-card <span class="chip success" style="margin-left:6px;vertical-align:1px">Recommended</span></span><span class="opt-d">Fastest. Fills in your details for you.</span></span>${ic('chev', 18, '#64748B')}</button>
+<div class="ordiv"><span>or</span></div>
+<button class="optrow" onclick="enterPolicy()"><span class="optic" style="background:#EFF4FF">${ic('claims', 20, '#0B1B2B')}</span><span class="grow"><span class="opt-t">Enter policy number</span><span class="opt-d">Type it in. It's on your e-card or policy email.</span></span>${ic('chev', 18, '#64748B')}</button>
+<div class="banner info" style="align-items:flex-start">${ic('info', 20, '#1D4ED8')}<span class="grow" style="font-size:13px;line-height:19px;color:#1E3A6E">Scanning takes a few seconds and avoids typing mistakes. No e-card? Enter your policy number instead.</span></div>
+<p class="muted" style="display:flex;gap:6px;align-items:center;justify-content:center;font-size:12px">${ic('lock', 14, '#64748B')}We only read your policy details.</p></div>`;
 window.scanCard = () => { const sh = sheet(`<div class="checking" style="text-align:center;padding:8px 0 4px"><div class="scanbox">${ic('card', 40, '#0E7C66')}</div><h3>Reading your e-card…</h3><p class="muted">Finding your policy and family members.</p></div>`); setTimeout(() => go('policyFound'), 1600); };
 window.enterPolicy = () => { const sh = sheet(`<h2>Enter policy number</h2><p class="muted" style="margin-bottom:16px">It's on your e-card or policy email.</p><div class="field"><label>Policy number</label><div class="input"><input id="pn" value="DEMO-FF-2026-0042"></div></div><div class="acts"><button class="btn secondary" onclick="closeSheet()">Cancel</button><button class="btn primary" onclick="go('policyFound')">Find my policy</button></div>`); };
 
