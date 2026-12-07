@@ -281,7 +281,9 @@ table.pay tr.total td{font-weight:700;border-top:2px solid var(--border-strong)}
 .pc-chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:999px;background:var(--teal-50);border:1px solid #B7E8D6;color:var(--teal-800);font-size:12px;font-weight:600}
 .pchoice{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid var(--border);border-radius:12px;padding:12px 14px;box-shadow:var(--e1)}
 .pradio{width:20px;height:20px;border-radius:10px;border:2px solid #94A3B8;flex:none}
-.pchoice.on .pradio{border:6px solid var(--navy)}
+.pchoice.on{background:var(--teal-50);border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+.pchoice.on .pradio{border:6px solid var(--teal);background:#fff}
+.pchoice:focus-visible{outline:none;box-shadow:inset 0 0 0 1px var(--teal),0 0 0 3px rgba(14,124,102,.25)}
 .docrow{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--border);border-radius:12px;padding:12px;box-shadow:var(--e1)}
 .docic{width:38px;height:38px;border-radius:10px;background:var(--subtle);display:flex;align-items:center;justify-content:center;flex:none}
 .stack[style*="--gap:8px"]>*+*{margin-top:8px}

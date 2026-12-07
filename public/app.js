@@ -18,7 +18,7 @@ const P = {
   bank:'<path d="M3 9l9-5 9 5M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>', download:'<path d="M12 4v12M7 11l5 5 5-5M4 20h16"/>',
   wifioff:'<path d="M3 3l18 18M8.5 16.5a5 5 0 0 1 7 0M5 12.5a10 10 0 0 1 5-2.6M19 12.5a10 10 0 0 0-2.4-1.7M2 8.8a15 15 0 0 1 4.3-2.6M22 8.8A15 15 0 0 0 11 5M12 20h.01"/>',
   plus:'<path d="M12 5v14M5 12h14"/>', phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/>',
-  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>', lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>', cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>', lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   share:'<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/>',
   image:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5-9 9"/>',
   copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',
@@ -195,9 +195,9 @@ ${has ? '' : `<div class="stack"><h3>Your claims</h3><div class="empty">${ic('cl
 window.startClaim = () => { if (S.stage !== 'none') { toast('Demo: one claim at a time. Reset the demo in Help to file again.'); return; } go('newClaim'); };
 
 screens.newClaim = () => `${bar('New claim', 'Step 1 of 4')}${prog(1)}<div class="content stack-lg"><div><h1>Who was treated?</h1><p class="muted">Tell us about the hospital stay.</p></div>
-<div class="stack"><div class="strong">Patient</div>${[['self', 'Alex', 'Self'], ['father', 'Father', 'Father']].map(([k, a, b]) => `<button class="pchoice ${S.patient === k ? 'on' : ''}" onclick="S.patient='${k}';render('fade')"><span class="pradio"></span><span class="grow"><span class="opt-t">${a}</span><span class="opt-d">${b}</span></span></button>`).join('')}</div>
-<div class="field"><label>Hospital</label><div class="input"><input value="Sunrise Hospital"></div></div>
-<div class="row" style="align-items:flex-start"><div class="field grow"><label>Admitted</label><div class="input"><input value="11 Nov 2026"></div></div><div class="field grow"><label>Discharged</label><div class="input"><input value="14 Nov 2026"></div></div></div>
+<div class="stack"><div class="strong">Patient</div>${[['self', 'Alex', 'Self · Policyholder'], ['father', 'Father', 'Covered member · Age 62']].map(([k, a, b]) => `<button class="pchoice ${S.patient === k ? 'on' : ''}" onclick="S.patient='${k}';render('fade')"><span class="pradio"></span><span class="grow"><span class="opt-t">${a}</span><span class="opt-d">${b}</span></span></button>`).join('')}</div>
+<div class="field"><label>Hospital</label><div class="input">${ic('hospital', 20, '#64748B')}<input value="Sunrise Hospital"></div></div>
+<div class="row" style="align-items:flex-start"><div class="field grow"><label>Admitted</label><div class="input">${ic('cal', 20, '#64748B')}<input value="11 Nov 2026"></div></div><div class="field grow"><label>Discharged</label><div class="input">${ic('cal', 20, '#64748B')}<input value="14 Nov 2026"></div></div></div>
 <p class="small muted">Claim type: Reimbursement (you paid the hospital yourself).</p></div><div class="footer"><button class="btn primary" onclick="go('checklist')">Continue</button></div>`;
 
 const DICON = { bill: 'hospital', discharge: 'claims', pharmacy: 'pill', presc: 'steth', lab: 'flask', cheque: 'bank' };
